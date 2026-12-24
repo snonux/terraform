@@ -134,7 +134,7 @@ resource "aws_lb_target_group" "anki_tg" {
 resource "aws_lb_listener_rule" "anki_https_listener_rule" {
   count        = var.deploy_anki ? 1 : 0
   listener_arn = data.terraform_remote_state.elb.outputs.alb_https_listener_arn
-  priority     = 107
+  priority     = 108 # Must be unique on the listener, which all services share
 
   action {
     type             = "forward"
